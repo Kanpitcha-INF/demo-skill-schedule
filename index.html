@@ -61,8 +61,12 @@ button{transition:background-color .15s var(--ease),color .15s var(--ease),box-s
 
 /* gate (Card + Input + Button) */
 .gate{display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 64px);padding:16px 0}
-.gate[hidden],#app[hidden],#g1[hidden],#g2[hidden]{display:none}
+.gate[hidden],#boot[hidden],#app[hidden],#g1[hidden],#g2[hidden]{display:none}
 body.gated header,body.gated footer{display:none}
+#boot{gap:10px;color:var(--muted-foreground);font-size:14px}
+.spin{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--foreground);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 .gbox{width:100%;max-width:400px;padding:24px;border-radius:var(--r-2xl);background:var(--background);box-shadow:var(--shadow-floating)}
 #g1{display:flex;flex-direction:column;gap:12px}
 #gtitle,#g2 h2{margin:0 4px 4px;text-align:center}
@@ -167,6 +171,7 @@ footer{color:var(--muted-foreground);font-size:13px}
 
 <main class="band" style="padding-top:12px">
  <div class="wrap">
+  <div id="boot" class="gate" hidden role="status"><span class="spin" aria-hidden="true"></span>กำลังโหลด…</div>
   <section id="gate" class="gate" hidden>
    <div class="gbox">
     <form id="g1" autocomplete="off">
@@ -241,14 +246,15 @@ const clean=o=>{const r={};if(o&&typeof o==="object")for(const[k,v]of Object.ent
 
 let sched=structuredClone(START_SCHED);
 const conf=new Map();
-let live=false,canWrite=null,me=null,pick=null,saving=false,needPass=false,passcode="",authed=false;
+let live=false,canWrite=null,me=null,pick=null,saving=false,needPass=false,passcode="",authed=false,booting=false;
 const now=new Date(),TODAY=key(now.getFullYear(),now.getMonth(),now.getDate());
 const clampD=d=>d<MIN_D?new Date(MIN_D):d>MAX_D?new Date(MAX_D):d;
 const monOf=d=>{const r=new Date(d.getFullYear(),d.getMonth(),d.getDate());r.setDate(r.getDate()-(r.getDay()+6)%7);return r};
 let anchor=clampD(new Date(now.getFullYear(),now.getMonth(),now.getDate())),mode="month";
 try{const v=localStorage.getItem("demo-mode");if(v==="week"||v==="month")mode=v}catch(e){}
 const busy=new Set();
-try{const v=localStorage.getItem("demo-me");if(MEMBERS.includes(v))me=v;passcode=localStorage.getItem("demo-pass")||""}catch(e){}
+try{localStorage.removeItem("demo-me");localStorage.removeItem("demo-pass")}catch(e){}
+try{const v=sessionStorage.getItem("demo-me");if(MEMBERS.includes(v))me=v;passcode=sessionStorage.getItem("demo-pass")||""}catch(e){}
 
 const yes=k=>live?MEMBERS.filter(m=>conf.get(k+"|"+m)==="yes"):MEMBERS.filter(m=>(START_COM[k]||[]).includes(m));
 const isWe=(y,m,d)=>{const w=new Date(y,m,d).getDay();return w===0||w===6};
@@ -311,7 +317,7 @@ function renderCal(){
 
 function renderWho(){
  const gated=!authed||!me;
- $("gate").hidden=!gated;$("app").hidden=gated;document.body.classList.toggle("gated",gated);
+ $("gate").hidden=!gated||booting;$("app").hidden=gated;$("boot").hidden=!booting;document.body.classList.toggle("gated",gated);
  $("g1").hidden=authed;$("g2").hidden=!authed;
  $("who").innerHTML=MEMBERS.map(m=>`<button class="chip" type="button" data-m="${m}">${m}</button>`).join("");
  $("meName").textContent=me||"";
@@ -342,7 +348,7 @@ async function move(from,to){
 
 $("who").addEventListener("click",e=>{
  const b=e.target.closest("[data-m]");if(!b)return;
- me=b.dataset.m;try{localStorage.setItem("demo-me",me)}catch(_){}
+ me=b.dataset.m;try{sessionStorage.setItem("demo-me",me)}catch(_){}
  $("pmsg").classList.remove("err");render();
 });
 $("passin").addEventListener("input",()=>$("passin").removeAttribute("aria-invalid"));
@@ -350,7 +356,7 @@ $("eye").addEventListener("click",()=>{const b=$("eye"),show=b.getAttribute("ari
 $("logout").addEventListener("click",()=>{logout("")});
 function logout(msg,isErr){
  authed=false;passcode="";me=null;pick=null;live=false;sched={};conf.clear();
- try{localStorage.removeItem("demo-pass");localStorage.removeItem("demo-me")}catch(_){}
+ try{sessionStorage.removeItem("demo-pass");sessionStorage.removeItem("demo-me")}catch(_){}
  gmsg(msg,isErr);render();
 }
 const go=dir=>{if(mode==="month")anchor=clampD(new Date(anchor.getFullYear(),anchor.getMonth()+dir,1));else{const a=monOf(anchor);a.setDate(a.getDate()+7*dir);anchor=a<MIN_D?new Date(MIN_D):clampD(a)}renderCal()};
@@ -425,17 +431,17 @@ async function login(){
  gmsg("");$("passok").disabled=true;
  try{
   await api({action:"get"});
-  authed=true;try{localStorage.setItem("demo-pass",passcode)}catch(_){}
+  authed=true;try{sessionStorage.setItem("demo-pass",passcode)}catch(_){}
   $("passin").value="";gmsg("");setLive("");
  }catch(e){
-  if(e.code==="passcode"){authed=false;passcode="";try{localStorage.removeItem("demo-pass")}catch(_){}gmsg("รหัสผิด",1);$("passin").setAttribute("aria-invalid","true")}
+  if(e.code==="passcode"){authed=false;passcode="";try{sessionStorage.removeItem("demo-pass")}catch(_){}gmsg("รหัสผิด",1);$("passin").setAttribute("aria-invalid","true")}
   else gmsg("เชื่อมต่อ Google Sheet ไม่ได้ ลองอีกครั้ง",1);
- }finally{$("passok").disabled=false;render();if(!authed)$("passin").focus()}
+ }finally{booting=false;$("passok").disabled=false;render();if(!authed)$("passin").focus()}
 }
 $("g1").addEventListener("submit",e=>{e.preventDefault();const v=$("passin").value.trim();if(!v)return;passcode=v;login()});
 if(!API_URL)setLive("ยังไม่ได้ตั้งค่า API_URL",1);
 else{
- if(passcode)login();
+ if(passcode){booting=true;render();login()}
  setInterval(load,POLL_MS);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
 }
