@@ -112,9 +112,12 @@ body.gated header,body.gated footer{display:none}
 .cal.week .cell{min-height:320px}
 .cal.week .sl,.cal.week .cm,.cal.week .hn{font-size:14px}
 .hn{font-size:12px;font-weight:500;color:var(--muted-foreground);line-height:1.35}
-.sl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 8px;font-size:13px;line-height:1.4;padding:6px 10px;background:var(--muted);border:1px solid transparent;border-radius:var(--radius)}
-.sl b{white-space:nowrap;font-weight:600}
-.sl span{overflow-wrap:anywhere}
+.sl{display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1.4;padding:6px 10px;background:var(--muted);border:1px solid transparent;border-radius:var(--radius)}
+.sl b{white-space:nowrap;font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.sl:not(.open) span{font-weight:500}
+.sl.open b{color:inherit}
+.sl.open.over b{color:inherit}
+.sl span{overflow-wrap:break-word;hyphens:auto}
 .sl.open{background:transparent;border:1px dashed var(--tint-300);color:var(--muted-foreground)}
 .can .sl:not(.open){cursor:grab}
 .can .sl:not(.open):hover{background:var(--background);box-shadow:var(--shadow-raised)}
