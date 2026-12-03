@@ -254,6 +254,8 @@ let anchor=clampD(new Date(now.getFullYear(),now.getMonth(),now.getDate())),mode
 try{const v=localStorage.getItem("demo-mode");if(v==="week"||v==="month")mode=v}catch(e){}
 const busy=new Set();
 try{localStorage.removeItem("demo-me");localStorage.removeItem("demo-pass")}catch(e){}
+/* ข้ามหน้ารหัสได้เฉพาะตอนรีเฟรช/ย้อนกลับในแท็บเดิม แท็บใหม่ (รวมถึงแท็บที่เปิดจากลิงก์) ต้องใส่รหัสใหม่ */
+try{const nav=(performance.getEntriesByType("navigation")[0]||{}).type;if(nav!=="reload"&&nav!=="back_forward"){sessionStorage.removeItem("demo-pass");sessionStorage.removeItem("demo-me")}}catch(e){}
 try{const v=sessionStorage.getItem("demo-me");if(MEMBERS.includes(v))me=v;passcode=sessionStorage.getItem("demo-pass")||""}catch(e){}
 
 const yes=k=>live?MEMBERS.filter(m=>conf.get(k+"|"+m)==="yes"):MEMBERS.filter(m=>(START_COM[k]||[]).includes(m));
