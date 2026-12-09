@@ -219,11 +219,29 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
  .note{padding:12px 16px 20px}
 }
 .wm{margin:0!important;line-height:0!important}.wm svg{height:24px;width:auto;display:block;color:var(--ink)}.mbrand .wm svg{height:20px}.mbrand>div{display:grid;gap:4px}.brand{align-items:flex-start}.brand>div{display:grid;gap:6px}
+.skel{display:grid;grid-template-columns:280px minmax(0,1fr);gap:12px;max-width:1440px;margin:0 auto;padding:12px;min-height:100svh}
+.sk-side,.sk-main{background:#fff;border:1px solid var(--line);border-radius:16px}
+.sk-side{padding:20px 18px}
+.sk{display:block;background:#ececef;border-radius:6px;animation:skp 1.4s ease-in-out infinite}
+@keyframes skp{50%{opacity:.45}}
+.sk-l{height:12px}
+.sk-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.sk-d{aspect-ratio:1;border-radius:50%}
+.sk-card{display:grid;gap:8px;padding:12px;border-radius:10px;background:#fafafa;margin-top:10px}
+.sk-main{overflow:hidden;display:flex;flex-direction:column}
+.sk-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sk-seg{width:150px;height:36px;border-radius:10px}.sk-btn{width:80px;height:36px;border-radius:10px}
+.sk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1}
+.sk-c{min-height:120px;padding:10px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;align-content:start;gap:6px}
+.sk-c:nth-child(5n+1){border-left:0}
+.sk-n{width:18px;height:12px}.sk-p{height:18px;border-radius:4px}
+@media(max-width:760px){.skel{grid-template-columns:1fr;padding:0;gap:0}.sk-side{display:none}.sk-main{border-radius:0;border:0}.sk-grid{grid-template-columns:1fr}.sk-c{border-left:0;min-height:72px}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="skref" x1="0" y1="4" x2="0" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a3ecfc"/><stop offset=".2" stop-color="#84dffa"/><stop offset=".55" stop-color="#5ac4f2"/><stop offset=".78" stop-color="#469deb"/><stop offset="1" stop-color="#3170cf"/></linearGradient></defs></svg>
-<div class="app" id="app">
+<div class="skel" id="skel" aria-busy="true" aria-label="กำลังโหลดตาราง"><div class="sk-side"><i class="sk sk-l" style="width:62%;height:22px"></i><i class="sk sk-l" style="width:46%;margin-top:10px"></i><i class="sk sk-l" style="width:40%;margin:28px 0 14px"></i><div class="sk-mini"><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i></div><i class="sk sk-l" style="width:36%;margin:28px 0 4px"></i><div class="sk-card"><i class="sk sk-l" style="width:55%"></i><i class="sk sk-l" style="width:85%"></i></div><div class="sk-card"><i class="sk sk-l" style="width:50%"></i><i class="sk sk-l" style="width:75%"></i></div></div><div class="sk-main"><div class="sk-bar"><i class="sk sk-seg"></i><i class="sk sk-l" style="width:140px;height:14px;margin-left:8px"></i><i class="sk sk-btn" style="margin-left:auto"></i></div><div class="sk-grid"><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div></div></div></div>
+<div class="app" id="app" hidden>
  <div class="mbrand m-only"><div><h1 class="wm"><svg viewBox="0 0 461 112" fill="currentColor" role="img" aria-label="DX Skill Audit"><path d="M64 1H80Q82 1 82 3V71C82 94 65 111 41 111C17 111 0 94 0 72C0 49 17 32 40 32C48 32 56 34 62 38V3Q62 1 64 1ZM41 52C29 52 20 60 20 72C20 84 29 92 41 92C53 92 62 84 62 72C62 60 53 52 41 52Z" transform="translate(0 0)"/><path d="M94 34H115Q118 34 120 37L181 107Q183 110 179 110H156Q153 110 151 107L135 87L117 107Q114 110 111 110H87Q84 110 87 107L120 70L92 38Q89 34 94 34Z" transform="translate(0 0)"/><path d="M156 34H181Q184 34 181 38L156 65Q153 68 150 65L136 49Q134 47 137 44L144 37Q147 34 156 34Z" transform="translate(0 0)"/><path d="M55 50C51 44.5 43 42 32 42C19 42 9 47 9 56.5C9 66 18 69 32 72C46 75 55 78 55 87.5C55 97 45 102 32 102C21 102 12 99 8 93" transform="translate(196 0)" fill="none" stroke="currentColor" stroke-width="19"/><path d="M204 14H221Q223 14 223 16V63L247 39Q250 36 253 36H276Q280 36 277 39L247 70L280 107Q283 110 279 110H256Q253 110 251 107L223 80V108Q223 110 221 110H204Q202 110 202 108V16Q202 14 204 14Z" transform="translate(70 0)"/><path d="M362.0 108V73A11 11 0 0 1 384.0 73V108Q384.0 110 382.0 110H364.0Q362.0 110 362.0 108Z"/><path d="M373.00 5.50C375.35 19.60 382.40 26.65 396.50 29.00C382.40 31.35 375.35 38.40 373.00 52.50C370.65 38.40 363.60 31.35 349.50 29.00C363.60 26.65 370.65 19.60 373.00 5.50Z" fill="url(#skref)" stroke="url(#skref)" stroke-width="3" stroke-linejoin="round"/><path transform="translate(11 0)" d="M395 14H412Q414 14 414 16V108Q414 110 412 110H395Q393 110 393 108V16Q393 14 395 14Z"/><path transform="translate(11 0)" d="M429 14H446Q448 14 448 16V108Q448 110 446 110H429Q427 110 427 108V16Q427 14 429 14Z"/></svg></h1><p class="asof">Update as of –</p></div></div>
  <div class="mbar"><button type="button" class="mt" id="mtoggle" aria-expanded="false" aria-controls="miniwrap"><span id="mtt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ti" id="mtoday" aria-label="ไปที่วันนี้"><span id="mtd"></span></button></div>
  <aside class="side">
@@ -412,6 +430,7 @@ $("mini").addEventListener("click",e=>{const b=e.target.closest("button[data-k]"
 let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lastW)return;lastW=innerWidth;if(!isMob())setCal(false);if(curMonth)render()},150)});
 $("mtoggle").addEventListener("click",e=>{e.stopPropagation();setCal(!$("app").classList.contains("calopen"))});
 $("mtoday").addEventListener("click",e=>{e.stopPropagation();setCal(false);if(mode!=="sched"){mode="sched";render()}goDay(TODAY,true)});
+function reveal(){if(!$("app").hidden)return;$("skel").remove();$("app").hidden=false;render()}
 async function load(){
  try{
   const r=await fetch(API_URL+"?view=public&t="+Date.now());
@@ -424,11 +443,11 @@ async function load(){
   const ns=j.month+JSON.stringify(next);
   if(ns===sig)return; /* nothing changed: keep scroll and any open popup */
   const first_=curMonth===null,monthChanged=j.month!==curMonth;
-  sig=ns;S=next;
+  sig=ns;S=next;$("skel")&&($("app").hidden=false,$("skel").remove());
   if(monthChanged){curMonth=j.month;setMonth(curMonth);if(first_||wi>=weeks.length)pickWeek()}
   render();
  }catch(_){
-  $("vlive").hidden=false;$("vlive").textContent=curMonth?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";
+  reveal();$("vlive").hidden=false;$("vlive").textContent=curMonth?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";
  }
 }
 load();setInterval(load,POLL_MS);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
