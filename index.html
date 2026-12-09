@@ -383,6 +383,15 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 .retry{height:40px;padding:0 18px;border:0;border-radius:10px;background:#18181b;color:#fff;font-size:14px;font-weight:600}
 @media(max-width:760px){.skerr{position:fixed}}
 .retry:hover{background:#27272a}.retry:disabled{background:#52525b;cursor:progress}
+.brand>.tme{display:none}
+@media(min-width:701px) and (max-width:980px){
+ .brand{align-items:center}
+ .brand>.tme{display:block;position:relative;margin-left:auto}
+ .tme .mu{width:44px;height:44px;border:0;background:none;border-radius:50%;padding:0;display:grid;place-items:center}
+ .tme .mu:hover,.tme .mu:active{background:var(--soft)}
+ .tme .mmenu .mlo{display:block;width:100%;height:40px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#b91c1c;font-size:14px;font-weight:600}
+ .side .user{display:none!important}
+}
 </style>
 </head>
 <body class="role-auditor gated">
@@ -412,6 +421,7 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
  <aside class="side">
   <div class="brand">
    <div><h1 class="wm"><svg viewBox="0 0 793 112" fill="currentColor" role="img" aria-label="DX Skill Audit · Auditor"><path d="M64 1H80Q82 1 82 3V71C82 94 65 111 41 111C17 111 0 94 0 72C0 49 17 32 40 32C48 32 56 34 62 38V3Q62 1 64 1ZM41 52C29 52 20 60 20 72C20 84 29 92 41 92C53 92 62 84 62 72C62 60 53 52 41 52Z" transform="translate(0 0)"/><path d="M94 34H115Q118 34 120 37L181 107Q183 110 179 110H156Q153 110 151 107L135 87L117 107Q114 110 111 110H87Q84 110 87 107L120 70L92 38Q89 34 94 34Z" transform="translate(0 0)"/><path d="M156 34H181Q184 34 181 38L156 65Q153 68 150 65L136 49Q134 47 137 44L144 37Q147 34 156 34Z" transform="translate(0 0)"/><path d="M55 50C51 44.5 43 42 32 42C19 42 9 47 9 56.5C9 66 18 69 32 72C46 75 55 78 55 87.5C55 97 45 102 32 102C21 102 12 99 8 93" transform="translate(196 0)" fill="none" stroke="currentColor" stroke-width="19"/><path d="M204 14H221Q223 14 223 16V63L247 39Q250 36 253 36H276Q280 36 277 39L247 70L280 107Q283 110 279 110H256Q253 110 251 107L223 80V108Q223 110 221 110H204Q202 110 202 108V16Q202 14 204 14Z" transform="translate(70 0)"/><path d="M362.0 108V73A11 11 0 0 1 384.0 73V108Q384.0 110 382.0 110H364.0Q362.0 110 362.0 108Z"/><path d="M373.00 5.50C375.35 19.60 382.40 26.65 396.50 29.00C382.40 31.35 375.35 38.40 373.00 52.50C370.65 38.40 363.60 31.35 349.50 29.00C363.60 26.65 370.65 19.60 373.00 5.50Z" fill="url(#skref)" stroke="url(#skref)" stroke-width="3" stroke-linejoin="round"/><path transform="translate(11 0)" d="M395 14H412Q414 14 414 16V108Q414 110 412 110H395Q393 110 393 108V16Q393 14 395 14Z"/><path transform="translate(11 0)" d="M429 14H446Q448 14 448 16V108Q448 110 446 110H429Q427 110 427 108V16Q427 14 429 14Z"/><path d="M503 42L483 110" stroke="#71717a" stroke-width="7" stroke-linecap="round"/><g transform="translate(529 49.5) scale(0.55)"><g fill="none" stroke="#71717a" stroke-width="12"><g transform="translate(0 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 34V110"/></g><g transform="translate(90 0)"><path d="M6.0 34V72A32.0 32.0 0 0 0 70.0 72V34"/><path d="M70.0 34V110"/></g><g transform="translate(180 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 14V110"/></g><g transform="translate(270 0)"><path d="M6.0 46V110"/><circle cx="6.0" cy="27" r="7.0" fill="#71717a" stroke="none"/></g><g transform="translate(296 0)"><path d="M14.0 18V90Q14.0 104.0 30.0 104.0H36.0"/><path d="M0 46.0H36.0"/></g><g transform="translate(346.0 0)"><circle cx="38" cy="72" r="32.0"/></g><g transform="translate(436.0 0)"><path d="M6.0 34V110"/><path d="M6.0 70C6.0 50 20.0 40.0 44.0 40.0"/></g></g></g></svg></h1><p class="asof">Update as of –</p></div>
+   <div class="tme a-only"><button type="button" class="mu" aria-haspopup="true" aria-expanded="false" aria-label="บัญชีผู้ใช้"><span class="av" id="tav"></span></button><div class="mmenu" hidden><b id="tname"></b><small>Auditor</small><button type="button" class="logout mlo">ออกจากระบบ</button></div></div>
   </div>
   <div class="mini" id="miniwrap">
    <div class="mnh"><h2 id="mtitle"></h2><button type="button" id="mprev" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="mnext" aria-label="เดือนถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -709,7 +719,7 @@ function render(){
  const mob=isMob();if(mob)mode="sched";else if(mode==="sched")mode="week";
  if(mode==="week")syncMonth();
  $("mtt").textContent=`${TH_M[M-1]} ${Y}`;
- $("uname").textContent=$("mname").textContent=me||"";$("uav").textContent=$("mav").textContent=(me||"?").slice(0,1);
+ $("uname").textContent=$("mname").textContent=$("tname").textContent=me||"";$("uav").textContent=$("mav").textContent=$("tav").textContent=(me||"?").slice(0,1);
  mini();lists();
  if(mode==="week")week();else if(mode==="sched"){sched();if(lastMode!=="sched")goDay(TODAY,false,true)}else month();
  lastMode=mode;
@@ -726,10 +736,10 @@ $("eye").addEventListener("click",()=>{const b=$("eye"),show=b.getAttribute("ari
 $("who").innerHTML=MEMBERS.map(m=>`<button type="button" data-m="${m}"><span class="av" aria-hidden="true">${m[0]}</span>${m}</button>`).join("");
 $("who").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;me=b.dataset.m;try{sessionStorage.setItem("demo-me",me)}catch(_){}stage="app";mode="month";goToday();lastMode=null;render()});
 document.querySelectorAll(".logout").forEach(b=>b.addEventListener("click",()=>{menu(false);logout("")}));
-function menu(v){$("mmenu").hidden=!v;$("mu").setAttribute("aria-expanded",String(v))}
-$("mu").addEventListener("click",e=>{e.stopPropagation();menu($("mmenu").hidden)});
-document.addEventListener("click",e=>{if(!$("mmenu").hidden&&!e.target.closest(".mme"))menu(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mmenu").hidden){menu(false);$("mu").focus()}});
+function menu(v,root){document.querySelectorAll(".mme,.tme").forEach(r=>{const on=!!v&&r===root;r.querySelector(".mmenu").hidden=!on;r.querySelector(".mu").setAttribute("aria-expanded",String(on))})}
+document.querySelectorAll(".mme .mu,.tme .mu").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const r=b.parentElement;menu(r.querySelector(".mmenu").hidden,r)}));
+document.addEventListener("click",e=>{if(!e.target.closest(".mme,.tme"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector(".mmenu:not([hidden])");if(o){const b=o.parentElement.querySelector(".mu");menu(false);b.focus()}});
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){mode=b.dataset.m;render()}});
 $("prev").addEventListener("click",()=>{if(mode==="week"){if(wkOK(add(ws,-7))){ws=add(ws,-7);render()}}else if(canMonth(Y,M-1)){setMonth(Y,M-1);render()}});
 $("next").addEventListener("click",()=>{if(mode==="week"){if(wkOK(add(ws,7))){ws=add(ws,7);render()}}else if(canMonth(Y,M+1)){setMonth(Y,M+1);render()}});
