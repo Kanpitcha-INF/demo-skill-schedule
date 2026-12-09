@@ -118,10 +118,15 @@ body.gated header,body.gated footer{display:none}
 .hn{font-size:12px;font-weight:500;color:var(--muted-foreground);line-height:1.35}
 .sl{display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1.4;padding:6px 10px;background:var(--muted);border:1px solid transparent;border-radius:var(--radius)}
 .sl b{white-space:nowrap;font-size:12px;font-weight:500;color:var(--muted-foreground)}
-.sl:not(.open) span{font-weight:500}
 .sl.open b{color:inherit}
 .sl.open.over b{color:inherit}
-.sl span{overflow-wrap:break-word;hyphens:auto}
+.sl .st,.sl li{overflow-wrap:break-word;hyphens:auto}
+.sl .st{display:block}
+.sl:not(.open) .st{font-weight:500}
+.sl ul{margin:2px 0 0;padding:0 0 0 16px;list-style:disc}
+.sl li{margin:1px 0;font-weight:400}
+.sl li::marker{color:var(--muted-foreground)}
+.sl li.avail{color:var(--muted-foreground);font-style:italic}
 .sl.open{background:transparent;border:1px dashed var(--tint-300);color:var(--muted-foreground)}
 .can .sl:not(.open){cursor:grab}
 .can .sl:not(.open):hover{background:var(--background);box-shadow:var(--shadow-raised)}
@@ -242,7 +247,21 @@ const pad=n=>String(n).padStart(2,"0");
 const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const clean=o=>{const r={};if(o&&typeof o==="object")for(const[k,v]of Object.entries(o)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v))r[k]=[0,1,2].map(i=>typeof v[i]==="string"&&v[i].trim()?v[i].slice(0,120):null)}return r};
+/* ข้อความในช่อง: บรรทัดที่ขึ้นต้นด้วย - หรือ • เป็น bullet, บรรทัดอื่นเป็นหัวข้อ */
+const isBullet=l=>/^\s*[-•*]\s*/.test(l);
+function slotHTML(t){
+ const lines=String(t).split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ if(!lines.some(isBullet))return `<span class="st">${esc(lines.join(" "))}</span>`;
+ let h="",ul=[];
+ const flush=()=>{if(ul.length){h+=`<ul>${ul.join("")}</ul>`;ul=[]}};
+ for(const l of lines){
+  if(isBullet(l)){const x=l.replace(/^\s*[-•*]\s*/,"");ul.push(`<li${/^\[available\]$/i.test(x)?' class="avail"':""}>${esc(x)}</li>`)}
+  else{flush();h+=`<span class="st">${esc(l)}</span>`}
+ }
+ flush();return `<div class="sb">${h}</div>`;
+}
+const firstLine=t=>String(t).split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ").replace(/\s*-\s+/g," · ").slice(0,80);
+const clean=o=>{const r={};if(o&&typeof o==="object")for(const[k,v]of Object.entries(o)){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v))r[k]=[0,1,2].map(i=>typeof v[i]==="string"&&v[i].trim()?v[i].slice(0,600):null)}return r};
 
 let sched=structuredClone(START_SCHED);
 const conf=new Map();
@@ -284,7 +303,7 @@ function cellHTML(y,m,d,inMonth){
  if(hol)body+=`<div class="hn">${esc(hol)}</div>`;
  if(s)body+=s.map((t,i)=>{
   const isPick=pick&&pick.k===k&&pick.i===i;
-  return t?`<div class="sl ${isPick?"picked":""}" data-k="${k}" data-i="${i}" ${canMove()?'draggable="true" tabindex="0"':""}><b class="num">${STARTS[i]}</b><span>${esc(t)}</span></div>`
+  return t?`<div class="sl ${isPick?"picked":""}" data-k="${k}" data-i="${i}" ${canMove()?'draggable="true" tabindex="0"':""}><b class="num">${STARTS[i]}</b>${slotHTML(t)}</div>`
    :`<div class="sl open" data-k="${k}" data-i="${i}" ${pick?'tabindex="0"':""}><b class="num">${STARTS[i]}</b><span>ว่าง</span></div>`}).join("");
  if(s||list.length){
   const names=list.map(n=>`<span class="nm ${n===me?"me":""}">${esc(n)}</span>`).join(" · ");
@@ -326,7 +345,7 @@ function renderWho(){
  if(gated)return;
  const p=$("pmsg");if(p.classList.contains("err"))return;
  p.classList.toggle("sel",!!pick);
- if(pick){const t=sched[pick.k]?.[pick.i];p.textContent=`กำลังย้าย “${t}” · กดช่องว่างที่ต้องการ (เปลี่ยนเดือนได้) หรือกดช่องเดิมเพื่อยกเลิก`;return}
+ if(pick){const t=sched[pick.k]?.[pick.i];p.textContent=`กำลังย้าย “${firstLine(t)}” · กดช่องว่างที่ต้องการ (เปลี่ยนเดือนได้) หรือกดช่องเดิมเพื่อยกเลิก`;return}
  p.textContent=live?"":"กำลังโหลด…";
 }
 function gmsg(t,isErr){const g=$("gmsg");g.textContent=t||"";g.classList.toggle("err",!!isErr)}
