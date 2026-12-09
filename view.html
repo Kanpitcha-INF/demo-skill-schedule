@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skill Demo Schedule (View)</title>
+<title>Demo Skill for DX Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -166,24 +166,37 @@ footer{color:var(--muted-foreground);font-size:13px}
 .vbadge::before{content:"";width:6px;height:6px;border-radius:50%;background:oklch(0.6 0.15 152)}
 .vbadge.warn::before{background:var(--destructive)}
 .cal.view .cell{min-height:104px}
+.vbadge[hidden]{display:none}
+:root{--tint-50:oklch(0.97 0.014 254.6);--tint-100:oklch(0.932 0.032 255.6);--tint-300:oklch(0.809 0.105 251.8);--tint-400:oklch(0.707 0.165 254.6);--tint-600:oklch(0.546 0.245 262.9);--tint-700:oklch(0.488 0.243 264.4);--blue-ink:oklch(0.379 0.146 265.5)}
+h1{color:var(--blue-ink)}
+#mtitle{color:var(--tint-700)}
+.wh{background:var(--tint-50);color:var(--tint-700)}
+.cal{background:var(--tint-100)}
+.cell.we,.cell.out{background:var(--background)}
+.sl{background:var(--tint-50);border-left:3px solid var(--tint-600);border-radius:var(--radius)}
+.sl b{color:var(--tint-700)}
+.sl li::marker{color:var(--tint-400)}
+.sl.open{border:1px dashed var(--tint-300);border-left:3px dashed var(--tint-300)}
+.sl.open b{color:var(--muted-foreground)}
+.cell.hol{background:repeating-linear-gradient(135deg,var(--tint-50) 0 10px,var(--background) 10px 14px)}
+.tdl{background:var(--tint-100);color:var(--tint-700)}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>ตาราง Demo Skill for Committee</h1>
+  <h1>ตาราง Demo Skill for DX Team</h1>
  </div>
 </header>
 <main class="band" style="padding-top:12px">
  <div class="wrap">
   <div class="vhead">
    <h2 id="mtitle">กำลังโหลด…</h2>
-   <span class="vbadge" id="vlive" role="status">ดูอย่างเดียว · อัปเดตอัตโนมัติ</span>
+   <span class="vbadge warn" id="vlive" role="status" hidden></span>
   </div>
   <div class="cal view" id="cal"></div>
  </div>
 </main>
-<footer class="band"><div class="wrap">หน้านี้สำหรับดูอย่างเดียว · อัปเดตตามตารางล่าสุดทุก 15 วินาที</div></footer>
 <script>
 {
 const API_URL="https://script.google.com/macros/s/AKfycbxpbAWFF9hG_oBmkAgWNArEGajJmye5wNOoHHhBbylHgJzt2aO2d0Vpzgo498jeqeappg/exec";
@@ -244,9 +257,9 @@ async function load(){
   if(!j||!j.ok||!/^\d{4}-\d\d$/.test(j.month||""))throw 0;
   month=j.month;sched={};
   for(const[k,v]of Object.entries(j.schedule||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v))sched[k]=[0,1,2].map(i=>typeof v[i]==="string"&&v[i].trim()?v[i].slice(0,600):null);
-  $("vlive").textContent="ดูอย่างเดียว · อัปเดตอัตโนมัติ";$("vlive").classList.remove("warn");
+  $("vlive").hidden=true;
   render();
- }catch(_){$("vlive").textContent=month?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";$("vlive").classList.add("warn");if(!month)$("mtitle").textContent="ตาราง"}
+ }catch(_){$("vlive").hidden=false;$("vlive").textContent=month?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";if(!month)$("mtitle").textContent="ตาราง"}
 }
 load();setInterval(load,POLL_MS);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
