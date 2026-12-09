@@ -178,7 +178,7 @@ footer{color:var(--muted-foreground);font-size:13px}
  <div class="wrap">
   <div class="vhead">
    <h2 id="mtitle">กำลังโหลด…</h2>
-   <span class="vbadge" id="live" role="status">ดูอย่างเดียว · อัปเดตอัตโนมัติ</span>
+   <span class="vbadge" id="vlive" role="status">ดูอย่างเดียว · อัปเดตอัตโนมัติ</span>
   </div>
   <div class="cal view" id="cal"></div>
  </div>
@@ -244,9 +244,9 @@ async function load(){
   if(!j||!j.ok||!/^\d{4}-\d\d$/.test(j.month||""))throw 0;
   month=j.month;sched={};
   for(const[k,v]of Object.entries(j.schedule||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v))sched[k]=[0,1,2].map(i=>typeof v[i]==="string"&&v[i].trim()?v[i].slice(0,600):null);
-  $("live").textContent="ดูอย่างเดียว · อัปเดตอัตโนมัติ";$("live").classList.remove("warn");
+  $("vlive").textContent="ดูอย่างเดียว · อัปเดตอัตโนมัติ";$("vlive").classList.remove("warn");
   render();
- }catch(_){$("live").textContent=month?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";$("live").classList.add("warn");if(!month)$("mtitle").textContent="ตาราง"}
+ }catch(_){$("vlive").textContent=month?"เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด":"โหลดตารางไม่ได้ ลองรีเฟรช";$("vlive").classList.add("warn");if(!month)$("mtitle").textContent="ตาราง"}
 }
 load();setInterval(load,POLL_MS);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 }
