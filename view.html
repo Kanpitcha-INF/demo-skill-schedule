@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ตาราง Demo Skill for DX Team</title>
+<title>DX Skill Audit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .upd .dt em{font-style:normal;font-weight:500;font-size:11px;color:#fff;background:var(--blue);border-radius:999px;padding:1px 8px}
 .upd .dt span{margin-left:auto;font-weight:400;font-size:12px;color:var(--mut)}
 .upi{display:flex;gap:8px;font-size:13px;line-height:1.4;padding:2px 0}
-.upi b{flex:none;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+.upi span{display:block;font-weight:500}.upi small{display:block;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .upi i{flex:none;width:3px;border-radius:2px;align-self:stretch}
 .upi i.c0{background:var(--p0b)}.upi i.c1{background:var(--p1b)}.upi i.c2{background:var(--p2b)}
 .up p{margin:0;font-size:13px;color:var(--mut)}
@@ -122,10 +122,10 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 .col.td{background-color:#f7fbff}
 .col.o{background-color:#fafafa}
 .col.hl{background:repeating-linear-gradient(135deg,var(--hol) 0 8px,#fff 8px 16px)}
-.col.hl p{position:sticky;top:72px;margin:0;padding:10px 12px;font-size:13px;font-weight:500;color:var(--holt)}
+.col.hl p{position:sticky;top:72px;margin:8px 6px 0 4px;padding:8px 10px;border-radius:8px;background:#e4e4e7;font-size:13px;font-weight:500;color:#3f3f46}
 .ev{position:absolute;left:4px;right:6px;border-radius:6px;border-left:4px solid;padding:6px 8px 6px 10px;overflow:hidden;font-size:13px;line-height:1.4}
-.ev small{display:block;font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
-.ev h4{margin:1px 0 0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ev small{display:block;margin-bottom:1px;font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+.ev h4{margin:0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .ev ul{margin:4px 0 0;padding-left:16px}
 .ev li.av{opacity:.7;font-style:italic}
 .ev.c0{background:var(--p0);border-color:var(--p0b);color:var(--p0t)}
@@ -145,44 +145,94 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 .mc.o .n{color:#c4c4cc}
 .mc.hl{background:repeating-linear-gradient(135deg,var(--hol) 0 8px,#fff 8px 16px)}.mc.hl .n{color:var(--holt)}
 .mc.pk{box-shadow:inset 0 0 0 2px var(--blue)}
-.mc .hn{font-size:12px;color:var(--holt);font-weight:500}
+.mc .hn{padding:4px 8px;border-radius:6px;background:#e4e4e7;font-size:12px;color:#3f3f46;font-weight:500}
 .pill{display:block;padding:3px 8px;border-radius:4px;border-left:3px solid;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 .pill.c0{background:var(--p0);border-color:var(--p0b);color:var(--p0t)}
 .pill.c1{background:var(--p1);border-color:var(--p1b);color:var(--p1t)}
 .pill.c2{background:var(--p2);border-color:var(--p2b);color:var(--p2t)}
-.pill b{font-weight:600;font-variant-numeric:tabular-nums;margin-right:4px}
+.pill b{display:block;font-weight:600}.pill small{display:block;font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
 .live{font-size:13px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:4px 12px}
 .live[hidden]{display:none}
 .note{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
 @media(max-width:980px){.app{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.brand{grid-column:1/-1}.sumr{display:none}}
+.mbar,.scrim{display:none}
+@media(min-width:701px){.m-only{display:none!important}}
 @media(max-width:700px){
- .side{grid-template-columns:minmax(0,1fr)}
- .pop{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px}
- .rng{margin-left:0;width:100%;justify-content:space-between}.rng h2{flex:1;text-align:center}
- .wk{display:flex;flex-direction:column}
- .wk>.dh:first-child,.times{display:none}
- .dh{position:static;border-left:0;display:flex;align-items:baseline;gap:10px;border-top:0;border-left:3px solid transparent}
- .dh.td{border-left-color:var(--blue)}
- .col{height:auto;background:none;border-left:0;padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px}
- .col.o{display:none}.col.hl{background:repeating-linear-gradient(135deg,var(--hol) 0 8px,#fff 8px 16px)}
- .ev{position:static;height:auto!important}.now{display:none}
- .mov{grid-template-columns:minmax(0,1fr)}.mov .h{display:none}.mc{border-left:0;min-height:0}.mc.o,.mc.empty{display:none}
+ .d-only{display:none!important}
+ html,body{background:#fff}
+ .app{padding:0;gap:0;min-height:100svh;align-content:start}
+ .mbrand{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;background:#fff}
+ .mbrand h1{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+ .mbrand p{margin:0;font-size:13px;color:var(--mut)}
+ .mbar{display:flex;position:sticky;top:0;z-index:10;align-items:center;gap:4px;height:56px;padding:0 6px 0 8px;background:#fff;border-bottom:1px solid var(--line)}
+ .mt{all:unset;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;font-size:20px;font-weight:600;cursor:pointer}
+ .mt:focus-visible,.ti:focus-visible{outline:2px solid var(--blue)}
+ .mt svg{width:18px;height:18px;color:var(--mut);transition:transform .2s}
+ .calopen .mt svg{transform:rotate(180deg)}
+ .ti{margin-left:auto;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+ .ti:active{background:var(--soft)}
+ .ti span{display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--ink2);border-top-width:5px;border-radius:5px;font-size:11px;font-weight:700;line-height:1}
+ .side{display:none;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+ .calopen .side{display:block;position:sticky;top:56px;z-index:9;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+ .brand,.grp,.mini h2{display:none}
+ .mini{border-bottom:0;padding:8px 12px 12px}
+ .main{border:0;border-radius:0}
+ .bar{padding:0;border-bottom:0}.rng,.seg{display:none}
+ .live{width:100%;margin:8px 12px 0;text-align:center}
+ /* schedule list */
+ .sch{padding:0 0 24px}
+ .swk{padding:18px 16px 6px 76px;font-size:12px;font-weight:600;color:var(--mut)}
+ .srow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:6px 12px 6px 8px;scroll-margin-top:64px}
+ .sd{text-align:center;padding-top:2px}
+ .sd small{display:block;font-size:12px;line-height:1.3;color:var(--mut)}
+ .sd b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+ .srow.td .sd small{color:var(--blue);font-weight:600}
+ .srow.td .sd b{background:var(--blue);color:#fff}
+ .sev{display:flex;flex-direction:column;gap:6px;padding-top:2px}
+ .gev{all:unset;box-sizing:border-box;display:block;min-height:48px;padding:8px 12px;border-radius:8px;border-left:4px solid;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .gev:active{filter:brightness(.92)}.gev:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .gev b{display:block;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+ .gev span{display:block;font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+ .gev.c0{background:var(--p0);border-color:var(--p0b);color:var(--p0t)}.gev.c1{background:var(--p1);border-color:var(--p1b);color:var(--p1t)}.gev.c2{background:var(--p2);border-color:var(--p2b);color:var(--p2t)}
+ .ghol{padding:10px 12px;border-radius:8px;background:#e4e4e7;color:#3f3f46;font-size:13px;font-weight:500}
+ .gnone{padding:12px 0;font-size:13px;color:var(--mut)}
+ .gempty{padding:32px 16px;text-align:center;color:var(--mut)}
+ /* compact month */
+ .mm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mm .h{padding:8px 0 6px;text-align:center;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+ .mmc{all:unset;box-sizing:border-box;min-height:96px;padding:4px 2px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .mmc:nth-child(5n+1){border-left:0}
+ .mmc:active{background:var(--soft)}.mmc:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ .mmc .n{align-self:center;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+ .mmc.td .n{background:var(--blue);color:#fff}
+ .mmc.o{color:#c4c4cc;cursor:default}
+ .mmc i{display:block;font-style:normal;font-size:10px;line-height:1.35;padding:1px 3px;border-radius:3px;border-left:2px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mmc i.c0{background:var(--p0);border-color:var(--p0b);color:var(--p0t)}.mmc i.c1{background:var(--p1);border-color:var(--p1b);color:var(--p1t)}.mmc i.c2{background:var(--p2);border-color:var(--p2b);color:var(--p2t)}.mmc i.hb{background:#e4e4e7;color:#3f3f46}
+ /* bottom sheet */
+ .scrim{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.32)}
+ .scrim[hidden]{display:none}
+ .pop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;max-height:75vh;overflow:auto;border:0;border-top:5px solid;border-radius:16px 16px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+ .pop::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#d4d4d8}
+ .pop h4{font-size:18px}.pop ul{font-size:15px}
+ .note{padding:12px 16px 20px}
 }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
+ <div class="mbrand m-only"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div><div><h1>DX Skill Audit</h1><p class="asof">Update as of –</p></div></div>
+ <div class="mbar"><button type="button" class="mt" id="mtoggle" aria-expanded="false" aria-controls="miniwrap"><span id="mtt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ti" id="mtoday" aria-label="ไปที่วันนี้"><span id="mtd"></span></button></div>
  <aside class="side">
   <div class="brand">
    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></div>
-   <div><h1>Demo Skill for DX Team</h1><p>ตารางดูอย่างเดียว</p></div>
+   <div><h1>DX Skill Audit</h1><p class="asof">Update as of –</p></div>
   </div>
   <div class="mini" id="miniwrap"><h2 id="mtitle"></h2><div class="mh" aria-hidden="true"><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div><div>อา</div></div><div id="mini"></div></div>
-  <div class="grp"><h3>Demo ถัดไป</h3><div class="up" id="up"></div></div>
+  <div class="grp"><h3>Incoming Skill Audit</h3><div class="up" id="up"></div></div>
  </aside>
  <main class="main">
   <div class="bar">
-   <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-m="week" aria-pressed="true">Week</button><button type="button" data-m="month" aria-pressed="false">Month</button></div>
+   <div class="seg" role="group" aria-label="มุมมอง"><button type="button" data-m="sched" class="m-only" aria-pressed="false">Schedule</button><button type="button" data-m="week" class="d-only" aria-pressed="true">Week</button><button type="button" data-m="month" aria-pressed="false">Month</button></div>
    <span class="live" id="vlive" role="status" hidden></span>
    <div class="rng">
     <button class="tbtn" id="today" type="button">วันนี้</button>
@@ -192,8 +242,9 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
    </div>
   </div>
   <div id="board" style="flex:1"></div>
+  <div class="scrim" id="scrim" hidden></div>
   <div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
-  <div class="note">เวลาการ Demo สำหรับแต่ละ Skill อาจมีการเปลี่ยนแปลงได้ ขึ้นอยู่กับเวลาที่แต่ละ Skill ใช้ Demo</div>
+  <div class="note">Remark: ระยะเวลาการ Demo &amp; Audit อาจมีการปรับเพิ่ม/ลดได้ โดยขึ้นอยู่กับรายละเอียดและความซับซ้อนของแต่ละ Skill</div>
  </main>
 </div>
 <script>
@@ -205,6 +256,7 @@ const HOL={
 "2027-01-01":"วันขึ้นปีใหม่","2027-02-22":"ชดเชยวันมาฆบูชา","2027-04-06":"วันจักรี","2027-04-13":"วันสงกรานต์","2027-04-14":"วันสงกรานต์","2027-04-15":"วันสงกรานต์","2027-05-03":"ชดเชยวันแรงงานแห่งชาติ","2027-05-04":"วันฉัตรมงคล","2027-05-20":"วันวิสาขบูชา","2027-06-03":"วันเฉลิมพระชนมพรรษาพระราชินี","2027-07-19":"ชดเชยวันอาสาฬหบูชา","2027-07-28":"วันเฉลิมพระชนมพรรษา ร.10","2027-08-12":"วันแม่แห่งชาติ","2027-10-13":"วันนวมินทรมหาราช","2027-10-25":"ชดเชยวันปิยมหาราช","2027-12-06":"ชดเชยวันพ่อแห่งชาติ","2027-12-10":"วันรัฐธรรมนูญ","2027-12-31":"วันสิ้นปี"};
 const TH_M=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const TH_MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const WD_S=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
 const WD=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
 const ST=["13:30","15:00","16:30"],EN=["15:00","16:30","18:00"];
 const H0=0,H1=24,SCROLL_TO=12; /* grid hours; opens scrolled to noon */
@@ -270,12 +322,37 @@ function week(){
   hs.forEach((hd,i)=>hd.after(cs[i]));
  }
 }
+const isMob=()=>matchMedia("(max-width:700px)").matches;
+function sched(){
+ const days=[];for(let d=new Date(first);d<=last;d=add(d,1)){const wd=d.getDay();if(wd===0||wd===6)continue;const k=K(d);if(has(k)||HOL[k]||k===TODAY)days.push(d)}
+ let h="",lw=-1;
+ for(const d of days){const k=K(d),w=weekIdx(d);
+  if(w!==lw){lw=w;const a=weeks[w]<first?first:weeks[w],e=add(weeks[w],4),b=e>last?last:e;h+=`<div class="swk">${a.getDate()} – ${b.getDate()} ${TH_MS[b.getMonth()]}</div>`}
+  let ev="";
+  if(HOL[k])ev+=`<div class="ghol">${esc(HOL[k])}</div>`;
+  if(S[k])S[k].forEach((t,i)=>{if(!t)return;const p=parse(t);ev+=`<button type="button" class="gev c${i}" data-k="${k}" data-i="${i}" aria-haspopup="dialog"><span>${ST[i]} – ${EN[i]}</span><b>${esc(p.h||p.items[0]||"")}${p.items.length?` · ${p.items.length} หัวข้อ`:""}</b></button>`});
+  if(!ev)ev=`<div class="gnone">ไม่มี demo วันนี้</div>`;
+  h+=`<div class="srow${k===TODAY?" td":""}" id="s${k}"><div class="sd"><small>${WD_S[d.getDay()]}</small><b>${d.getDate()}</b></div><div class="sev">${ev}</div></div>`;
+ }
+ $("board").innerHTML=`<div class="sch">${days.length?h:`<p class="gempty">เดือนนี้ยังไม่มี demo</p>`}</div>`;
+ $("range").textContent=`${TH_M[M-1]} ${Y}`;
+}
+function goDay(k,smooth,ifNeeded){const rows=[...document.querySelectorAll(".srow")];const r=rows.find(x=>x.id.slice(1)>=k)||rows[rows.length-1];if(r&&ifNeeded&&r.getBoundingClientRect().top<innerHeight*0.6)return;if(r)r.scrollIntoView({block:"start",behavior:smooth?"smooth":"auto"})}
+function monthM(){
+ let h=["จ","อ","พ","พฤ","ศ"].map(t=>`<div class="h">${t}</div>`).join("");
+ for(const ws of weeks)for(let i=0;i<5;i++){const d=add(ws,i),k=K(d),o=!inM(d);let bars="";
+  if(!o){if(HOL[k])bars+=`<i class="hb">${esc(HOL[k])}</i>`;if(S[k])S[k].forEach((t,j)=>{if(t){const p=parse(t);bars+=`<i class="c${j}">${esc(p.h||p.items[0]||"")}</i>`}})}
+  h+=`<button type="button" class="mmc${o?" o":""}${k===TODAY?" td":""}" data-k="${k}"${o?' disabled aria-hidden="true" tabindex="-1"':` aria-label="${d.getDate()} ${TH_M[d.getMonth()]}${HOL[k]?" "+esc(HOL[k]):""}${has(k)?" มี demo":""}"`}><span class="n">${d.getDate()}</span>${bars}</button>`}
+ $("board").innerHTML=`<div class="mm">${h}</div>`;
+ $("range").textContent=`${TH_M[M-1]} ${Y}`;
+}
 function month(){
+ if(isMob())return monthM();
  $("range").textContent=`${TH_M[M-1]} ${Y}`;$("prev").disabled=$("next").disabled=true;
  let h=["จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์"].map(t=>`<div class="h">${t}</div>`).join("");
  for(const ws of weeks)for(let i=0;i<5;i++){
   const d=add(ws,i),k=K(d),o=!inM(d),s=S[k];
-  let ev="";if(!o&&s)s.forEach((t,j)=>{if(!t)return;const p=parse(t);ev+=`<button type="button" class="pill c${j}" data-k="${k}" data-i="${j}" aria-haspopup="dialog"><b>${ST[j]}</b>${esc(p.h||p.items[0]||"")}${p.items.length?`<span class="more">${p.items.length} หัวข้อ</span>`:""}</button>`});
+  let ev="";if(!o&&s)s.forEach((t,j)=>{if(!t)return;const p=parse(t);ev+=`<button type="button" class="pill c${j}" data-k="${k}" data-i="${j}" aria-haspopup="dialog"><small>${ST[j]} – ${EN[j]}</small><b>${esc(p.h||p.items[0]||"")}${p.items.length?`<span class="more">${p.items.length} หัวข้อ</span>`:""}</b></button>`});
   h+=`<div class="mc${o?" o":""}${k===TODAY?" td":""}${HOL[k]&&!o?" hl":""}${k===picked?" pk":""}${!ev&&!HOL[k]?" empty":""}" id="m${k}"><span class="n">${d.getDate()}</span>${HOL[k]&&!o?`<span class="hn">${esc(HOL[k])}</span>`:""}${ev}</div>`;
  }
  $("board").innerHTML=`<div class="mov">${h}</div>`;
@@ -284,31 +361,38 @@ function upcoming(){
  const ks=Object.keys(S).filter(k=>has(k)&&k>=TODAY).sort().slice(0,2);
  if(!ks.length){$("up").innerHTML=`<p>ไม่มี demo ที่เหลือในเดือนนี้</p>`;return}
  $("up").innerHTML=ks.map(k=>{const d=new Date(k+"T00:00"),n=S[k].filter(Boolean).length;
-  const items=S[k].map((t,i)=>{if(!t)return"";const p=parse(t);return `<div class="upi"><i class="c${i}"></i><b>${ST[i]}</b><span>${esc(p.h||p.items[0]||"")}${p.items.length?` · ${p.items.length} หัวข้อ`:""}</span></div>`}).join("");
+  const items=S[k].map((t,i)=>{if(!t)return"";const p=parse(t);return `<div class="upi"><i class="c${i}"></i><div><small>${ST[i]} – ${EN[i]}</small><span>${esc(p.h||p.items[0]||"")}${p.items.length?` · ${p.items.length} หัวข้อ`:""}</span></div></div>`}).join("");
   return `<button type="button" class="upd" data-k="${k}"><div class="dt">${WD[d.getDay()]} ${d.getDate()} ${TH_MS[d.getMonth()]}${k===TODAY?"<em>วันนี้</em>":""}<span>${n} รายการ</span></div>${items}</button>`}).join("");
 }
 let popFrom=null;
-function closePop(){const p=$("pop");if(p.hidden)return;p.hidden=true;if(popFrom&&document.contains(popFrom))popFrom.focus();popFrom=null}
+function closePop(){const p=$("pop");if(p.hidden)return;p.hidden=true;$("scrim").hidden=true;if(popFrom&&document.contains(popFrom))popFrom.focus();popFrom=null}
 function openPop(b){
  const k=b.dataset.k,i=+b.dataset.i,p=parse(S[k][i]),d=new Date(k+"T00:00"),el=$("pop");
  el.className="pop c"+i;
  el.innerHTML=`<button type="button" class="x" aria-label="ปิด">×</button><div class="pt">${WD[d.getDay()]} ${d.getDate()} ${TH_M[d.getMonth()]} · ${ST[i]} – ${EN[i]}</div>${p.h?`<h4>${esc(p.h)}</h4>`:""}${p.items.length?`<ul>${p.items.map(x=>`<li${/^\[available\]$/i.test(x)?' class="av"':""}>${esc(x)}</li>`).join("")}</ul>`:""}`;
  el.setAttribute("aria-label",`${ST[i]} ${p.h||""}`);
- el.hidden=false;popFrom=b;
+ el.hidden=false;popFrom=b;$("scrim").hidden=!isMob();
  const r=b.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
  let x=r.right+8;if(x+w>innerWidth-12)x=r.left-w-8;if(x<12)x=Math.max(12,Math.min(r.left,innerWidth-w-12));
  let y=r.top;if(y+h>innerHeight-12)y=Math.max(12,innerHeight-h-12);
  el.style.left=x+"px";el.style.top=y+"px";
  el.querySelector(".x").focus();
 }
-$("board").addEventListener("click",e=>{const b=e.target.closest("button.pill");if(b){e.stopPropagation();popFrom===b&&!$("pop").hidden?closePop():openPop(b)}});
+$("board").addEventListener("click",e=>{const c=e.target.closest("button.mmc");if(c){if(!c.disabled){mode="sched";render();goDay(c.dataset.k,false)}return}
+ const b=e.target.closest("button.pill,button.gev");if(b){e.stopPropagation();popFrom===b&&!$("pop").hidden?closePop():openPop(b)}});
 $("pop").addEventListener("click",e=>{if(e.target.closest(".x"))closePop();e.stopPropagation()});
 document.addEventListener("click",closePop);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 addEventListener("scroll",()=>{if(!$("pop").hidden&&!matchMedia("(max-width:700px)").matches)closePop()},{passive:true});
 $("board").addEventListener("scroll",()=>{if(!$("pop").hidden)closePop()},{passive:true});
 $("up").addEventListener("click",e=>{const b=e.target.closest(".upd");if(!b)return;const i=weekIdx(new Date(b.dataset.k+"T00:00"));if(i>=0){wi=i;mode="week";render();$("board").scrollIntoView({block:"nearest",behavior:"smooth"})}});
-function render(){closePop();mini();upcoming();mode==="week"?week():month();lastMode=mode;
+function setCal(v){$("app").classList.toggle("calopen",v);$("mtoggle").setAttribute("aria-expanded",String(v))}
+function render(){closePop();
+ const mob=isMob();if(mob)mode="sched";else if(mode==="sched")mode="week"; /* phone: schedule list only */
+ $("mtt").textContent=`${TH_M[M-1]} ${Y}`;$("mtd").textContent=now.getDate();
+ mini();upcoming();
+ if(mode==="week")week();else if(mode==="sched"){sched();if(lastMode!=="sched")goDay(TODAY,false,true)}else month();
+ lastMode=mode;
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===mode)));
  $("prev").setAttribute("aria-label",mode==="week"?"สัปดาห์ก่อนหน้า":"เดือนก่อนหน้า");}
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){mode=b.dataset.m;render()}});
@@ -316,12 +400,15 @@ $("prev").addEventListener("click",()=>{if(wi>0){wi--;render()}});
 $("next").addEventListener("click",()=>{if(wi<weeks.length-1){wi++;render()}});
 $("today").addEventListener("click",()=>{const i=weekIdx(now);if(i>=0)wi=i;picked=inM(now)?TODAY:null;render();if(mode==="month"&&picked)$("m"+picked)?.scrollIntoView({block:"nearest",behavior:"smooth"})});
 $("mini").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;
+ if(isMob()){if(!inM(new Date(b.dataset.k+"T00:00")))return;setCal(false);if(mode!=="sched"){mode="sched";render()}goDay(b.dataset.k,true);return}
  if(mode==="week"){wi=+b.dataset.w;render();return}
  /* month mode: stay in month, mark the day */
  const d=new Date(b.dataset.k+"T00:00");if(!inM(d))return;picked=b.dataset.k;render();
  const c=$("m"+picked);if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"});
 });
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(curMonth)render()},150)});
+let rt,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===lastW)return;lastW=innerWidth;if(!isMob())setCal(false);if(curMonth)render()},150)});
+$("mtoggle").addEventListener("click",e=>{e.stopPropagation();setCal(!$("app").classList.contains("calopen"))});
+$("mtoday").addEventListener("click",e=>{e.stopPropagation();setCal(false);if(mode!=="sched"){mode="sched";render()}goDay(TODAY,true)});
 async function load(){
  try{
   const r=await fetch(API_URL+"?view=public&t="+Date.now());
@@ -330,6 +417,7 @@ async function load(){
   const next={};
   for(const[k,v]of Object.entries(j.schedule||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v))next[k]=[0,1,2].map(i=>typeof v[i]==="string"&&v[i].trim()?v[i].slice(0,600):null);
   $("vlive").hidden=true;
+  {const t=new Date();const u=`Update as of ${pad(t.getDate())}/${pad(t.getMonth()+1)}/${String(t.getFullYear()).slice(-2)}`;document.querySelectorAll(".asof").forEach(e=>e.textContent=u)}
   const ns=j.month+JSON.stringify(next);
   if(ns===sig)return; /* nothing changed: keep scroll and any open popup */
   const first_=curMonth===null,monthChanged=j.month!==curMonth;
