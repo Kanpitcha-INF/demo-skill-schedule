@@ -246,6 +246,7 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 @media(max-width:760px){.skerr{position:fixed}}
 .retry:hover{background:#27272a}.retry:disabled{background:#52525b;cursor:progress}
 .skel[hidden],.skerr[hidden]{display:none!important}
+.mov .h{position:sticky;top:0;z-index:5;background:var(--panel)}
 </style>
 </head>
 <body>
@@ -308,7 +309,7 @@ const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
 let first,last,weeks=[];
 function setMonth(m){[Y,M]=m.split("-").map(Number);first=new Date(Y,M-1,1);last=new Date(Y,M,0);weeks=[];for(let w=monOf(first);w<=last;w=add(w,7))weeks.push(w)}
 const weekIdx=d=>weeks.findIndex(w=>d>=w&&d<=add(w,6));
-let mode="week",picked=null;
+let mode="month",picked=null;
 let wi=0;
 function pickWeek(){wi=weekIdx(now);if(wi<0)wi=Math.max(0,weeks.findIndex(w=>[0,1,2,3,4].some(i=>has(K(add(w,i))))))}
 
@@ -419,7 +420,7 @@ $("board").addEventListener("scroll",()=>{if(!$("pop").hidden)closePop()},{passi
 $("up").addEventListener("click",e=>{const b=e.target.closest(".upd");if(!b)return;const i=weekIdx(new Date(b.dataset.k+"T00:00"));if(i>=0){wi=i;mode="week";render();$("board").scrollIntoView({block:"nearest",behavior:"smooth"})}});
 function setCal(v){$("app").classList.toggle("calopen",v);$("mtoggle").setAttribute("aria-expanded",String(v))}
 function render(){closePop();
- const mob=isMob();if(mob)mode="sched";else if(mode==="sched")mode="week"; /* phone: schedule list only */
+ const mob=isMob();if(mob)mode="sched";else if(mode==="sched")mode="month"; /* phone: schedule list only */
  $("mtt").textContent=`${TH_M[M-1]} ${Y}`;
  mini();upcoming();
  if(mode==="week")week();else if(mode==="sched"){sched();if(lastMode!=="sched")goDay(TODAY,false,true)}else month();
