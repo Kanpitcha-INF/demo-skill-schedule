@@ -335,6 +335,39 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
  .user,.hint{display:none!important}
 }
 .wm{margin:0!important;line-height:0!important}.wm svg{height:24px;width:auto;display:block;color:var(--ink)}.mbrand .wm svg{height:20px}.mbrand>div{display:grid;gap:4px}.gbrand .wm svg{height:28px}.gbrand>div{display:grid;gap:8px}.brand{align-items:flex-start}.brand>div{display:grid;gap:6px}
+.pw.bad input{border-color:rgba(220,38,38,.55);box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.pw.bad input:focus{outline-color:#dc2626}
+.ferr{margin:8px 0 0;font-size:12px;line-height:20px;color:#dc2626}
+.pw .pwt{width:auto;right:6px;top:6px;height:36px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.pw .pwt:hover{background:var(--soft)}.pw .pwt:disabled{color:#c4c4cc;background:none;cursor:default}
+.pw input{padding-right:68px}
+.gok{position:relative;display:flex;align-items:center;justify-content:center}
+.gok .spin{display:none}
+.gok.is-loading{cursor:progress}.gok.is-loading:disabled{background:#18181b}.gok.is-loading .lbl{visibility:hidden}
+.gok.is-loading .spin{display:block;position:absolute;left:50%;top:50%;margin:-9px 0 0 -9px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;border-right-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.al{display:flex;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fafafa}
+.al svg{width:18px;height:18px;flex:none;margin-top:1px}
+.al b{display:block;font-size:14px;line-height:20px}.al span{display:block;font-size:13px;line-height:19px;color:var(--ink2)}
+.al.dest{background:#fef2f2;border-color:#fee2e2}.al.dest svg,.al.dest b{color:#dc2626}
+.al.warn{background:#fffbeb;border-color:#fef3c7}.al.warn svg,.al.warn b{color:#b45309}
+.skel{display:grid;grid-template-columns:280px minmax(0,1fr);gap:12px;max-width:1440px;margin:0 auto;padding:12px;min-height:100svh}
+.sk-side,.sk-main{background:#fff;border:1px solid var(--line);border-radius:16px}
+.sk-side{padding:20px 18px}
+.sk{display:block;background:#ececef;border-radius:6px;animation:skp 1.4s ease-in-out infinite}
+@keyframes skp{50%{opacity:.45}}
+.sk-l{height:12px}
+.sk-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.sk-d{aspect-ratio:1;border-radius:50%}
+.sk-card{display:grid;gap:8px;padding:12px;border-radius:10px;background:#fafafa;margin-top:10px}
+.sk-main{overflow:hidden;display:flex;flex-direction:column}
+.sk-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sk-seg{width:150px;height:36px;border-radius:10px}.sk-btn{width:80px;height:36px;border-radius:10px}
+.sk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1}
+.sk-c{min-height:120px;padding:10px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;align-content:start;gap:6px}
+.sk-c:nth-child(5n+1){border-left:0}
+.sk-n{width:18px;height:12px}.sk-p{height:18px;border-radius:4px}
+@media(max-width:760px){.skel{grid-template-columns:1fr;padding:0;gap:0}.sk-side{display:none}.sk-main{border-radius:0;border:0}.sk-grid{grid-template-columns:1fr}.sk-c{border-left:0;min-height:72px}}
+@media(prefers-reduced-motion:reduce){.sk,.gok.is-loading .spin{animation:none}}
 </style>
 </head>
 <body class="role-auditor gated">
@@ -343,9 +376,11 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 <section class="gate" id="gate">
  <div class="gcard">
   <div class="gbrand"><div><h1 class="wm"><svg viewBox="0 0 793 112" fill="currentColor" role="img" aria-label="DX Skill Audit · Auditor"><path d="M64 1H80Q82 1 82 3V71C82 94 65 111 41 111C17 111 0 94 0 72C0 49 17 32 40 32C48 32 56 34 62 38V3Q62 1 64 1ZM41 52C29 52 20 60 20 72C20 84 29 92 41 92C53 92 62 84 62 72C62 60 53 52 41 52Z" transform="translate(0 0)"/><path d="M94 34H115Q118 34 120 37L181 107Q183 110 179 110H156Q153 110 151 107L135 87L117 107Q114 110 111 110H87Q84 110 87 107L120 70L92 38Q89 34 94 34Z" transform="translate(0 0)"/><path d="M156 34H181Q184 34 181 38L156 65Q153 68 150 65L136 49Q134 47 137 44L144 37Q147 34 156 34Z" transform="translate(0 0)"/><path d="M55 50C51 44.5 43 42 32 42C19 42 9 47 9 56.5C9 66 18 69 32 72C46 75 55 78 55 87.5C55 97 45 102 32 102C21 102 12 99 8 93" transform="translate(196 0)" fill="none" stroke="currentColor" stroke-width="19"/><path d="M204 14H221Q223 14 223 16V63L247 39Q250 36 253 36H276Q280 36 277 39L247 70L280 107Q283 110 279 110H256Q253 110 251 107L223 80V108Q223 110 221 110H204Q202 110 202 108V16Q202 14 204 14Z" transform="translate(70 0)"/><path d="M362.0 108V73A11 11 0 0 1 384.0 73V108Q384.0 110 382.0 110H364.0Q362.0 110 362.0 108Z"/><path d="M373.00 5.50C375.35 19.60 382.40 26.65 396.50 29.00C382.40 31.35 375.35 38.40 373.00 52.50C370.65 38.40 363.60 31.35 349.50 29.00C363.60 26.65 370.65 19.60 373.00 5.50Z" fill="url(#skref)" stroke="url(#skref)" stroke-width="3" stroke-linejoin="round"/><path transform="translate(11 0)" d="M395 14H412Q414 14 414 16V108Q414 110 412 110H395Q393 110 393 108V16Q393 14 395 14Z"/><path transform="translate(11 0)" d="M429 14H446Q448 14 448 16V108Q448 110 446 110H429Q427 110 427 108V16Q427 14 429 14Z"/><path d="M503 42L483 110" stroke="#71717a" stroke-width="7" stroke-linecap="round"/><g transform="translate(529 49.5) scale(0.55)"><g fill="none" stroke="#71717a" stroke-width="12"><g transform="translate(0 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 34V110"/></g><g transform="translate(90 0)"><path d="M6.0 34V72A32.0 32.0 0 0 0 70.0 72V34"/><path d="M70.0 34V110"/></g><g transform="translate(180 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 14V110"/></g><g transform="translate(270 0)"><path d="M6.0 46V110"/><circle cx="6.0" cy="27" r="7.0" fill="#71717a" stroke="none"/></g><g transform="translate(296 0)"><path d="M14.0 18V90Q14.0 104.0 30.0 104.0H36.0"/><path d="M0 46.0H36.0"/></g><g transform="translate(346.0 0)"><circle cx="38" cy="72" r="32.0"/></g><g transform="translate(436.0 0)"><path d="M6.0 34V110"/><path d="M6.0 70C6.0 50 20.0 40.0 44.0 40.0"/></g></g></g></svg></h1><p>สำหรับ Auditor เท่านั้น</p></div></div>
-  <form id="g1" autocomplete="off">
-   <div class="pw"><input id="passin" type="password" placeholder="Enter Passcode" aria-label="Passcode"><button id="eye" type="button" aria-label="แสดงรหัส" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-   <button class="gok" type="submit">Enter</button>
+  <form id="g1" autocomplete="off" novalidate>
+   <div class="pw" id="pw"><input id="passin" type="password" placeholder="Enter Passcode" aria-label="Passcode" aria-describedby="ferr"><button id="eye" type="button" class="pwt" aria-pressed="false" aria-label="แสดงรหัส" disabled>แสดง</button></div>
+   <p class="ferr" id="ferr" hidden></p>
+   <div class="al" id="gal" role="alert" hidden></div>
+   <button class="gok" type="submit"><span class="lbl">Enter</span><span class="spin" aria-hidden="true"></span></button>
   </form>
   <div id="g2" hidden>
    <h2>เลือกชื่อตัวเองเพื่อดูและแก้ไขตาราง</h2>
@@ -355,6 +390,7 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
  </div>
 </section>
 
+<div class="skel" id="skel" hidden aria-busy="true" aria-label="กำลังโหลดตาราง"><div class="sk-side"><i class="sk sk-l" style="width:62%;height:22px"></i><i class="sk sk-l" style="width:46%;margin-top:10px"></i><i class="sk sk-l" style="width:40%;margin:28px 0 14px"></i><div class="sk-mini"><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i><i class="sk sk-d"></i></div><i class="sk sk-l" style="width:36%;margin:28px 0 4px"></i><div class="sk-card"><i class="sk sk-l" style="width:55%"></i><i class="sk sk-l" style="width:85%"></i></div><div class="sk-card"><i class="sk sk-l" style="width:50%"></i><i class="sk sk-l" style="width:75%"></i></div></div><div class="sk-main"><div class="sk-bar"><i class="sk sk-seg"></i><i class="sk sk-l" style="width:140px;height:14px;margin-left:8px"></i><i class="sk sk-btn" style="margin-left:auto"></i></div><div class="sk-grid"><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i><i class="sk sk-p"></i><i class="sk sk-p"></i></div><div class="sk-c"><i class="sk sk-n"></i></div></div></div></div>
 <div class="app" id="app" hidden>
  <div class="mbrand m-only"><div><h1 class="wm"><svg viewBox="0 0 793 112" fill="currentColor" role="img" aria-label="DX Skill Audit · Auditor"><path d="M64 1H80Q82 1 82 3V71C82 94 65 111 41 111C17 111 0 94 0 72C0 49 17 32 40 32C48 32 56 34 62 38V3Q62 1 64 1ZM41 52C29 52 20 60 20 72C20 84 29 92 41 92C53 92 62 84 62 72C62 60 53 52 41 52Z" transform="translate(0 0)"/><path d="M94 34H115Q118 34 120 37L181 107Q183 110 179 110H156Q153 110 151 107L135 87L117 107Q114 110 111 110H87Q84 110 87 107L120 70L92 38Q89 34 94 34Z" transform="translate(0 0)"/><path d="M156 34H181Q184 34 181 38L156 65Q153 68 150 65L136 49Q134 47 137 44L144 37Q147 34 156 34Z" transform="translate(0 0)"/><path d="M55 50C51 44.5 43 42 32 42C19 42 9 47 9 56.5C9 66 18 69 32 72C46 75 55 78 55 87.5C55 97 45 102 32 102C21 102 12 99 8 93" transform="translate(196 0)" fill="none" stroke="currentColor" stroke-width="19"/><path d="M204 14H221Q223 14 223 16V63L247 39Q250 36 253 36H276Q280 36 277 39L247 70L280 107Q283 110 279 110H256Q253 110 251 107L223 80V108Q223 110 221 110H204Q202 110 202 108V16Q202 14 204 14Z" transform="translate(70 0)"/><path d="M362.0 108V73A11 11 0 0 1 384.0 73V108Q384.0 110 382.0 110H364.0Q362.0 110 362.0 108Z"/><path d="M373.00 5.50C375.35 19.60 382.40 26.65 396.50 29.00C382.40 31.35 375.35 38.40 373.00 52.50C370.65 38.40 363.60 31.35 349.50 29.00C363.60 26.65 370.65 19.60 373.00 5.50Z" fill="url(#skref)" stroke="url(#skref)" stroke-width="3" stroke-linejoin="round"/><path transform="translate(11 0)" d="M395 14H412Q414 14 414 16V108Q414 110 412 110H395Q393 110 393 108V16Q393 14 395 14Z"/><path transform="translate(11 0)" d="M429 14H446Q448 14 448 16V108Q448 110 446 110H429Q427 110 427 108V16Q427 14 429 14Z"/><path d="M503 42L483 110" stroke="#71717a" stroke-width="7" stroke-linecap="round"/><g transform="translate(529 49.5) scale(0.55)"><g fill="none" stroke="#71717a" stroke-width="12"><g transform="translate(0 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 34V110"/></g><g transform="translate(90 0)"><path d="M6.0 34V72A32.0 32.0 0 0 0 70.0 72V34"/><path d="M70.0 34V110"/></g><g transform="translate(180 0)"><circle cx="38" cy="72" r="32.0"/><path d="M70.0 14V110"/></g><g transform="translate(270 0)"><path d="M6.0 46V110"/><circle cx="6.0" cy="27" r="7.0" fill="#71717a" stroke="none"/></g><g transform="translate(296 0)"><path d="M14.0 18V90Q14.0 104.0 30.0 104.0H36.0"/><path d="M0 46.0H36.0"/></g><g transform="translate(346.0 0)"><circle cx="38" cy="72" r="32.0"/></g><g transform="translate(436.0 0)"><path d="M6.0 34V110"/><path d="M6.0 70C6.0 50 20.0 40.0 44.0 40.0"/></g></g></g></svg></h1><p class="asof">Update as of –</p></div><div class="mme a-only"><span class="av" id="mav"></span><button type="button" class="logout" aria-label="ออกจากระบบ" title="ออกจากระบบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></button></div></div>
  <div class="mbar"><button type="button" class="mt" id="mtoggle" aria-expanded="false" aria-controls="miniwrap"><span id="mtt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ti" id="mtoday" aria-label="ไปที่วันนี้"><span id="mtd"></span></button></div>
@@ -569,6 +605,15 @@ function openPop(b){
 /* ---------- Google Sheet ---------- */
 let tt;function toast(m,isErr){const t=$("toast");t.textContent=m;t.classList.toggle("err",!!isErr);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,isErr?5000:2600)}
 const gmsg=m=>{$("gmsg").textContent=m||""};
+const GAL={dest:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',"ไม่สามารถเชื่อมต่อกับระบบข้อมูลได้","กรุณาลองใหม่อีกครั้ง"],warn:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',"Passcode มีการเปลี่ยนแปลง","ใส่ Passcode ใหม่เพื่อใช้งานต่อ"]};
+function gateUI(s){s=s||{};const i=$("passin"),f=$("ferr"),a=$("gal"),A=GAL[s.alert];
+ $("pw").classList.toggle("bad",!!s.field);f.textContent=s.field||"";f.hidden=!s.field;
+ if(s.field)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid");
+ a.className="al"+(A?" "+s.alert:"");a.innerHTML=A?`${A[0]}<div><b>${A[1]}</b><span>${A[2]}</span></div>`:"";a.hidden=!A;
+}
+function gateBusy(v){const b=$("g1").querySelector(".gok");b.disabled=v;b.classList.toggle("is-loading",v);b.setAttribute("aria-busy",String(v));b.setAttribute("aria-label",v?"กำลังตรวจสอบ Passcode":"Enter")}
+function syncEye(){const i=$("passin"),b=$("eye"),empty=!i.value;b.disabled=empty;if(empty){b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","แสดงรหัส");b.textContent="แสดง";i.type="password"}}
+
 const setLive=m=>{$("live").textContent=m||"";$("live").hidden=!m};
 let sig="";
 function stamp(){const t=new Date(),u=`Update as of ${pad(t.getDate())}/${pad(t.getMonth()+1)}/${String(t.getFullYear()).slice(-2)}`;document.querySelectorAll(".asof").forEach(e=>e.textContent=u)}
@@ -589,13 +634,13 @@ async function api(body){
 }
 function failMsg(e,fallback){
  const c=e&&e.code;
- if(c==="passcode"){logout("รหัสผิด กรุณาใส่รหัสใหม่");return}
+ if(c==="passcode"){logout("warn");return}
  toast(c==="taken"?"ช่องนี้มีคนจองไปแล้ว ตารางอัปเดตให้แล้ว":c==="holiday"?"วันนี้เป็นวันหยุด เพิ่มไม่ได้":c==="empty"?"ช่องต้นทางไม่มีรายการแล้ว ตารางอัปเดตให้แล้ว":fallback,true);
 }
 function logout(msg){
  me=null;pick=null;passcode="";stage="pass";S={};COM.clear();sig="";busy.clear();
  try{sessionStorage.removeItem("demo-pass");sessionStorage.removeItem("demo-me")}catch(_){}
- setCal(false);setLive("");gmsg(msg);render();
+ setCal(false);setLive("");gmsg("");gateUI(msg==="warn"?{alert:"warn"}:{});$("passin").value="";syncEye();render();
 }
 async function doMove(from,to){
  if(saving)return;
@@ -622,25 +667,25 @@ async function load(){
  catch(e){if(e.code==="passcode"){failMsg(e);return}setLive("เชื่อมต่อ Google Sheet ไม่ได้ ข้อมูลอาจไม่ใช่ล่าสุด")}
 }
 async function login(){
- gmsg(booting?"กำลังเข้าสู่ระบบ…":"");$("g1").querySelector(".gok").disabled=true;
+ gmsg("");if(!booting){gateUI({});gateBusy(true)}
  try{
   await api({action:"get"});
   try{sessionStorage.setItem("demo-pass",passcode)}catch(_){}
-  $("passin").value="";$("passin").removeAttribute("aria-invalid");gmsg("");setLive("");
+  $("passin").value="";syncEye();gateUI({});gmsg("");setLive("");
   if(me){stage="app";mode="month";goToday();lastMode=null}else stage="name";
  }catch(e){
   passcode="";try{sessionStorage.removeItem("demo-pass")}catch(_){}stage="pass";
-  if(e.code==="passcode"){gmsg("รหัสผิด");$("passin").setAttribute("aria-invalid","true")}
-  else gmsg("เชื่อมต่อ Google Sheet ไม่ได้ ลองอีกครั้ง");
- }finally{booting=false;$("g1").querySelector(".gok").disabled=false;render();if(stage==="pass")$("passin").focus()}
+  if(e.code==="passcode")gateUI(booting?{alert:"warn"}:{field:"Passcode ไม่ถูกต้อง ตรวจสอบแล้วลองใหม่อีกครั้ง"});
+  else gateUI({alert:"dest"});
+ }finally{booting=false;gateBusy(false);render();if(stage==="pass")$("passin").focus()}
 }
 
 /* ---------- render ---------- */
 function setCal(v){$("app").classList.toggle("calopen",v);$("mtoggle").setAttribute("aria-expanded",String(v))}
 function render(){
  document.body.className="role-"+role+(stage!=="app"?" gated":"");
- $("gate").hidden=stage==="app";$("app").hidden=stage!=="app";
- $("g1").hidden=stage!=="pass"||booting;$("g2").hidden=stage!=="name";
+ $("gate").hidden=stage==="app"||booting;$("app").hidden=stage!=="app";$("skel").hidden=!booting;
+ $("g1").hidden=stage!=="pass";$("g2").hidden=stage!=="name";
  if(pick&&!(S[pick.k]&&S[pick.k][pick.i]))pick=null;
  if(stage!=="app"){$("pickbar").hidden=true;return}
  closePop();
@@ -657,9 +702,9 @@ function render(){
 }
 
 /* ---------- events ---------- */
-$("g1").addEventListener("submit",e=>{e.preventDefault();const v=$("passin").value.trim();if(!v){gmsg("ใส่รหัสก่อน");return}passcode=v;login()});
-$("passin").addEventListener("input",()=>$("passin").removeAttribute("aria-invalid"));
-$("eye").addEventListener("click",()=>{const b=$("eye"),show=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(show));b.setAttribute("aria-label",show?"ซ่อนรหัส":"แสดงรหัส");$("passin").type=show?"text":"password";$("passin").focus()});
+$("g1").addEventListener("submit",e=>{e.preventDefault();const v=$("passin").value.trim();if(!v){gateUI({field:"ใส่ Passcode เพื่อเข้าใช้งาน"});$("passin").focus();return}passcode=v;login()});
+$("passin").addEventListener("input",()=>{syncEye();if($("pw").classList.contains("bad"))gateUI({})});
+$("eye").addEventListener("click",()=>{const b=$("eye"),show=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(show));b.setAttribute("aria-label",show?"ซ่อนรหัส":"แสดงรหัส");b.textContent=show?"ซ่อน":"แสดง";$("passin").type=show?"text":"password";$("passin").focus()});
 $("who").innerHTML=MEMBERS.map(m=>`<button type="button" data-m="${m}"><span class="av" aria-hidden="true">${m[0]}</span>${m}</button>`).join("");
 $("who").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;me=b.dataset.m;try{sessionStorage.setItem("demo-me",me)}catch(_){}stage="app";mode="month";goToday();lastMode=null;render()});
 document.querySelectorAll(".logout").forEach(b=>b.addEventListener("click",()=>logout("")));
