@@ -274,18 +274,16 @@ button.pill:hover{filter:brightness(.96)}button.pill:focus-visible{outline:2px s
 .lw{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px}
 .join[disabled]{opacity:.55;cursor:progress}
 #g1[hidden]{display:none}
-/* desktop: one page scroll, sticky toolbar + weekday header, month fills the screen */
-@media(min-width:701px){
- .main{height:auto;position:static;overflow:clip}
- #board{overflow:visible;flex:none!important}
- .bar{position:sticky;top:0;z-index:8;background:var(--panel)}
- .dh,.mov .h{position:sticky;top:var(--barh,60px);z-index:5;background:var(--panel)}
- .dh.td{background:var(--blue-soft)}
- .mov{min-height:calc(100svh - 24px - var(--barh,60px) - var(--noteh,40px) - 2px);grid-auto-rows:minmax(120px,1fr);align-content:stretch}
- .mc{scroll-margin-top:calc(var(--barh,60px) + 52px)}
-}
+/* desktop: app fits the screen; only the calendar scrolls, weekday header stays on top */
+.mov .h{position:sticky;top:0;z-index:5;background:var(--panel)}
 @media(min-width:981px){
- .side{position:sticky;top:12px;align-self:start;max-height:calc(100svh - 24px);overflow-y:auto}
+ .app{height:100svh;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}
+ .side{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ .side .grp.a-only{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+ .side .user{margin-top:auto;flex:none}
+ .main{height:auto;position:static;min-height:0}
+ #board{flex:1 1 0!important;min-height:0}
+ .mov{min-height:100%;grid-auto-rows:minmax(120px,1fr);align-content:stretch}
 }
 .toast{padding:10px 16px;bottom:72px}
 /* sidebar: signed-in user */
@@ -471,7 +469,7 @@ function dayBtn(k,extra){
  return `<button type="button" class="upd" data-k="${k}"><div class="dt">${dLabel(k)}${k===TODAY?"<em>วันนี้</em>":""}${extra||""}<span>${n} รายการ</span></div>${items}</button>`;
 }
 function lists(){
- {const mk=[...COM.keys()].filter(k=>k>=TODAY&&com(k).includes(me)).sort().slice(0,3);
+ {const mk=[...COM.keys()].filter(k=>k>=TODAY&&com(k).includes(me)).sort().slice(0,2);
   $("mine").innerHTML=mk.length?mk.map(k=>dayBtn(k)).join(""):`<p>ยังไม่ได้ลงชื่อเป็น Auditor วันไหน กด “+ เข้าร่วม” ในตารางได้เลย</p>`}
 }
 
@@ -505,11 +503,10 @@ function week(){
   const s=slotsOf(k);let inner=s?s.map((x,i)=>evHTML(k,x,i)).join(""):"";
   if(k===TODAY)inner+=`<div class="now" style="top:calc(var(--hr)*${nm/60})"></div>`;
   return `<div class="col${k===TODAY?" td":""}">${inner}</div>`}).join("");
- const mob=isMob(),keep=lastMode==="week"?(mob?$("board").scrollTop:scrollY):null;
+ const keep=lastMode==="week"?$("board").scrollTop:null;
  $("board").innerHTML=`<div class="wk">${h}</div>`;
  const hr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hr"))||128;
- if(mob)$("board").scrollTop=keep??hr*SCROLL_TO-8;
- else scrollTo(0,keep??$("board").getBoundingClientRect().top+scrollY+hr*SCROLL_TO-document.querySelector(".bar").offsetHeight-8);
+ $("board").scrollTop=keep??hr*SCROLL_TO-8;
 }
 
 /* ---------- month (desktop) ---------- */
@@ -650,8 +647,6 @@ function render(){
  $("mtt").textContent=`${TH_M[M-1]} ${Y}`;$("mtd").textContent=now.getDate();
  $("uname").textContent=me||"";$("uav").textContent=$("mav").textContent=(me||"?").slice(0,1);
  mini();lists();
- {const rs=document.documentElement.style,b=document.querySelector(".bar"),n=document.querySelector(".note");rs.setProperty("--barh",(b?b.offsetHeight:60)+"px");rs.setProperty("--noteh",(n?n.offsetHeight:40)+"px")}
- if(mode==="month"&&lastMode!=="month"&&!isMob())scrollTo(0,0);
  if(mode==="week")week();else if(mode==="sched"){sched();if(lastMode!=="sched")goDay(TODAY,false,true)}else month();
  lastMode=mode;
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===mode)));
